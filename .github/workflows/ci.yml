@@ -1,0 +1,25 @@
+name: DevOps Lab CI Pipeline
+
+on:
+  push:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run basic verification commands
+        run: |
+          echo "Running CI pipeline for DevOps Lab Assignment"
+          ls -la
+          test -f index.html
+          test -f Dockerfile
+          echo "Basic checks passed successfully!"
+
+      - name: Build Docker image
+        run: |
+          docker build -t devops-lab-app:ci .
+          docker images devops-lab-app:ci
